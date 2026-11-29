@@ -1,0 +1,44 @@
+/* Same-page office view: the original journal and storage are shared with ORBIT. */
+body[data-desk-mode="office"] #motion { display: none !important; }
+.office-world {position:absolute;inset:0;overflow:hidden;background:radial-gradient(at 50% 45%,#32485b,#0b1521 68%);}
+#office-canvas {width:100%;height:100%;display:block;touch-action:none;cursor:grab;}
+#office-canvas:active {cursor:grabbing;}
+#office-canvas:focus-visible {outline-offset:-4px;}
+.office-world::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#080d168c,transparent 27%,transparent 65%,#090d15dd);}
+.office-head {position:absolute;z-index:2;left:clamp(18px,4vw,68px);top:clamp(77px,10.3vh,133px);pointer-events:none;text-shadow:0 2px 12px #070b15;}
+.office-head h1 {margin:.22em 0 .12em;font-size:clamp(2.25rem,5.1vw,5rem);font-weight:750;letter-spacing:-.078em;line-height:1;}
+.office-head h1 span {color:#f3c285;}
+.office-head > p:last-child {font-size:clamp(.7rem,1.4vw,.92rem);color:#e4d8ca;}
+.office-kicker {display:flex;align-items:center;gap:8px;font-size:.64rem;letter-spacing:.16em;font-weight:750;color:#f4d2a5;}
+.office-kicker i {width:6px;height:6px;border-radius:50%;background:#f3c285;box-shadow:0 0 13px #f3c285;}
+.office-kicker span {color:#b6c6d9;}
+.office-bottom {position:absolute;z-index:3;left:clamp(12px,4vw,68px);right:clamp(12px,4vw,68px);bottom:clamp(12px,4vh,43px);display:flex;align-items:end;justify-content:space-between;gap:14px;pointer-events:none;}
+.office-readout {margin-right:auto;}
+#office-near {font-size:.8rem;font-weight:700;color:#f8dbb9;}
+#office-keys {font-size:.72rem;color:#c1cde0;margin-top:4px;}
+.office-destinations,.office-tools,.office-dpad {display:flex;gap:6px;pointer-events:auto;}
+.office-world button {min-height:38px;padding:7px 12px;border:1px solid #7a8da65c;border-radius:8px;background:#131f2dec;font-size:.77rem;color:#f8f4ec;white-space:nowrap;}
+.office-world button:hover {background:#293b4f;border-color:#e9b97d;}
+.office-world button:focus-visible {outline:2px solid #ffcc90;outline-offset:2px;}
+.office-destinations small {color:#80b8f3;margin-right:3px;}
+.office-destinations button:nth-child(2) small {color:#fecb8f;}
+.office-destinations button:nth-child(3) small {color:#8be2c4;}
+.office-reticle {position:absolute;z-index:2;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#fff5;pointer-events:none;}
+.office-unavailable {position:absolute;z-index:2;top:44%;left:1rem;right:1rem;text-align:center;color:#e5d2ba;}
+.office-dpad {display:none;position:absolute;z-index:3;left:12px;bottom:100px;touch-action:none;grid-template-columns:repeat(3,1fr);}
+.office-dpad button {min-width:39px;min-height:39px;touch-action:none;}
+.office-dpad button:first-child {grid-column:2;}
+.office-dpad button:nth-child(2) {grid-column:1;}
+body[data-immersive] .office-head {display:none;}
+@media(pointer:coarse) {.office-dpad {display:grid;}}
+@media(max-width:900px) {.office-bottom {flex-wrap:wrap;gap:6px}.office-readout {width:100%;}.office-head {top:84px;}}
+@media(max-width:525px) {
+  body[data-desk-mode="office"] .header {gap:4px;padding-inline:8px;}
+  #desk-mode {padding-inline:7px;font-size:.71rem;}
+  .office-head {top:113px;}
+  .office-head h1 {font-size:clamp(2rem,9vw,3rem);}
+  #office-near {font-size:.72rem;}
+  .office-world button {padding-inline:8px;}
+  .office-dpad {bottom:143px;}
+  .office-tools button {font-size:.68rem;}
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#e9e3d7">
+  <title>余白スタジオ｜開発オフィス</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/three-r183.js"></script>
+  <script defer src="office-assets.js"></script>
+  <script defer src="office-panorama.js"></script>
+  <script defer src="office-avatars.js"></script>
+  <script defer src="office-avatar-motion.js"></script>
+  <script defer src="office-floor-plan.js"></script>
+  <script defer src="office-contact-shadows.js"></script>
+  <script defer src="office-botany.js"></script>
+  <script defer src="office-exterior.js"></script>
+  <script defer src="office-architecture.js"></script>
+  <script defer src="office-scene.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1 id="office-title">余白スタジオ</h1>
+    </div>
+    <div class="header-actions">
+      <button id="office-light" type="button" class="subtle" aria-pressed="false">夜の照明</button>
+      <button id="fullscreen" type="button" class="subtle" aria-pressed="false"><span id="fullscreen-label">全画面</span></button>
+      <button id="toggle-log" type="button" class="subtle" aria-controls="log-panel" aria-expanded="false">開発ノート</button>
+      <button id="new-entry" type="button" class="primary">記録を追加</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="viewport" id="viewport" aria-labelledby="office-title">
+      <canvas id="office-canvas" tabindex="0" aria-label="3Dオフィス" aria-describedby="office-keys"></canvas>
+      <p class="office-unavailable" id="office-unavailable" hidden>3D表示を利用できません。下のボタンから開発ノートを開けます。</p>
+      <div class="office-reticle" aria-hidden="true"></div>
+      <div class="office-bottom">
+        <div class="office-readout">
+          <p id="office-near" role="status" hidden></p>
+          <p id="office-keys"><kbd>WASD</kbd> 移動 <span>·</span> ドラッグで視点 <span>·</span> <kbd>E</kbd> 机を開く</p>
+        </div>
+        <div class="office-dock">
+          <nav class="office-destinations" aria-label="机の開発ノート">
+            <button type="button" data-office-desk="all">主担当</button>
+            <button type="button" data-office-desk="work">作業</button>
+            <button type="button" data-office-desk="decision">判断</button>
+            <button type="button" data-office-desk="verification">検証</button>
+          </nav>
+          <div class="office-tools" aria-label="オフィスの操作">
+            <button type="button" id="office-motion" aria-pressed="true" aria-label="キャラクターの動きを停止" title="キャラクターの動きを停止">Ⅱ</button>
+            <button type="button" id="office-home">入口</button>
+            <button type="button" class="primary" id="office-walk" aria-pressed="false">散策する</button>
+          </div>
+        </div>
+      </div>
+      <div class="office-dpad" aria-label="画面上の移動操作">
+        <button type="button" data-office-move="KeyW" aria-label="前に移動">↑</button>
+        <button type="button" data-office-move="KeyA" aria-label="左に移動">←</button>
+        <button type="button" data-office-move="KeyS" aria-label="後ろに移動">↓</button>
+        <button type="button" data-office-move="KeyD" aria-label="右に移動">→</button>
+      </div>
+    </section>
+    <aside class="panel" id="log-panel" aria-labelledby="panel-title" hidden>
+      <div class="panel-top">
+        <div class="panel-top-line">
+          <label for="project-picker">プロジェクト</label>
+          <button id="close-log" type="button" class="icon-button compact" aria-label="開発ノートを閉じる">×</button>
+        </div>
+        <div class="project-row">
+          <select id="project-picker"></select>
+          <button class="icon-button" id="new-project" type="button" aria-label="プロジェクトを追加" title="プロジェクトを追加">+</button>
+          <button class="icon-button danger-icon" id="delete-project" type="button" aria-label="プロジェクトを削除" title="プロジェクトを削除">−</button>
+        </div>
+      </div>
+      <section class="log">
+        <div class="log-top">
+          <div>
+            <p id="scope-label">すべての記録</p>
+            <h2 id="panel-title">開発ノート</h2>
+          </div>
+          <span id="log-count">0 件</span>
+        </div>
+        <ul class="entries" id="log-entries"></ul>
+        <div id="empty-log" class="empty-log">
+          <span class="empty-mark" aria-hidden="true">⊹</span>
+          <h3>まだ記録がありません</h3>
+          <p>今日の作業や気づきを、最初の記録に。</p>
+        </div>
+        <button class="subtle export-button" type="button" id="export" hidden><span aria-hidden="true">↓</span> Markdownで保存</button>
+      </section>
+      <details class="next-panel" id="next-panel">
+        <summary>次にやること</summary>
+        <form id="next-form">
+          <label for="next-text" class="visually-hidden">次にやること</label>
+          <textarea id="next-text" rows="3" maxlength="1000" placeholder="再開したときに取りかかること"></textarea>
+          <button class="subtle" type="submit">保存</button>
+          <button class="subtle" id="copy-next" type="button">再開メモをコピー</button>
+        </form>
+        <p class="previous-memo" id="previous-memo" hidden></p>
+        <a class="previous-memo" id="previous-chat" hidden rel="noopener noreferrer" target="_blank">前回の作業チャットを開く</a>
+        <textarea id="copy-fallback" class="previous-memo" aria-label="コピー用の再開メモ" rows="4" readonly hidden></textarea>
+      </details>
+      <p class="status" id="status" role="status"></p>
+    </aside>
+  </main>
+
+  <dialog id="entry-dialog" aria-labelledby="entry-title">
+    <form id="entry-form">
+      <h2 id="entry-title">記録を追加</h2>
+      <label for="entry-kind">分類</label>
+      <select id="entry-kind">
+        <option>作業</option>
+        <option>判断</option>
+        <option>検証</option>
+      </select>
+      <label for="entry-text">内容</label>
+      <textarea id="entry-text" rows="5" required maxlength="1600" autofocus placeholder="何を試したか、次に何を覚えておきたいか"></textarea>
+      <p class="dialog-status" id="entry-status" role="status"></p>
+      <div class="dialog-actions">
+        <button class="subtle" type="button" data-close="entry-dialog">閉じる</button>
+        <button class="primary" type="submit">記録を保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog" aria-labelledby="project-title">
+    <form id="project-form">
+      <h2 id="project-title">プロジェクトを追加</h2>
+      <label for="project-name">名前</label>
+      <input id="project-name" required maxlength="60" autofocus>
+      <p class="dialog-status" id="project-status" role="status"></p>
+      <div class="dialog-actions">
+        <button class="subtle" type="button" data-close="project-dialog">閉じる</button>
+        <button class="primary" type="submit">追加</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form id="delete-form">
+      <h2 id="delete-title">削除の確認</h2>
+      <p id="delete-description" class="delete-description"></p>
+      <p class="dialog-status" id="delete-status" role="status"></p>
+      <div class="dialog-actions">
+        <button class="subtle" type="button" data-close="delete-dialog" autofocus>キャンセル</button>
+        <button class="danger" type="submit">削除する</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
