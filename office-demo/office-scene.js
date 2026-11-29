@@ -50,7 +50,7 @@
     return closest;
   }
 
-  function createWalkOffice({ canvas, focusDesk, onUnavailable, onMovement, onMotionChange }) {
+  function createWalkOffice({ canvas, focusDesk, onUnavailable, onMovement, onMotionChange, sensitivity = { drag: 1, arrows: 1 } }) {
     const T = globalThis.THREE;
     if (!T || !globalThis.buildOfficeArchitecture || !globalThis.createOfficeAvatar || !globalThis.createOfficeMotion) return null;
     let renderer;
@@ -124,9 +124,9 @@
       invalidate();
     }
 
-    function look(x, y) {
-      yaw -= x * .0038;
-      pitch = Math.max(-1.13, Math.min(.84, pitch - y * .0038));
+    function look(x, y, gain) {
+      yaw -= x * .0038 * gain;
+      pitch = Math.max(-1.13, Math.min(.84, pitch - y * .0038 * gain));
       invalidate();
     }
 
@@ -191,7 +191,7 @@
       drag.distance += Math.hypot(x, y);
       if (drag.distance >= 4) {
         canvas.classList.add("is-dragging");
-        look(-x, -y);
+        look(-x, -y, sensitivity.drag);
       }
       drag.x = event.clientX;
       drag.y = event.clientY;
@@ -240,7 +240,7 @@
       const has = key => Number(keys.has(key) || touch.has(key));
       const turn = has("ArrowRight") - has("ArrowLeft");
       const tilt = has("ArrowDown") - has("ArrowUp");
-      if (turn || tilt) look(turn * 460 * dt, tilt * 390 * dt);
+      if (turn || tilt) look(turn * 460 * dt, tilt * 390 * dt, sensitivity.arrows);
       const forward = has("KeyW") - has("KeyS");
       const side = has("KeyD") - has("KeyA");
       if (forward || side) {

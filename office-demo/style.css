@@ -129,6 +129,9 @@ dialog { width: min(447px, calc(100% - 25px)); padding: 21px; color: var(--ink);
 dialog::backdrop { background: #1719117a; }
 dialog h2 { font-size: 1.36rem; }
 dialog label { margin: 11px 0 5px; }
+#sensitivity-dialog label { display: flex; justify-content: space-between; align-items: baseline; }
+#sensitivity-dialog output { color: var(--ink); font-variant-numeric: tabular-nums; }
+#sensitivity-dialog input[type="range"] { display: block; accent-color: var(--forest); padding: 0; height: 28px; }
 .dialog-actions { display: flex; justify-content: end; gap: 7px; margin-top: 15px; }
 .dialog-status:not(:empty), .delete-description { margin-top: 9px; }
 .delete-description { line-height: 1.56; overflow-wrap: anywhere; }
@@ -142,7 +145,7 @@ dialog label { margin: 11px 0 5px; }
   .header { padding: 11px 10px; gap: 5px; flex-wrap: wrap; }
   .brand { gap: 6px; min-height: 37px; padding: 5px 8px; }
   .brand-mark { width: 21px; height: 21px; }
-  .header-actions { padding: 3px; }
+  .header-actions { padding: 3px; max-width: 100%; flex-wrap: wrap; }
   .header-actions button, .office-dock button { min-height: 34px; padding-inline: 6px; font-size: .76rem; }
   .office-bottom { bottom: 10px; }
   .office-dock { gap: 4px; }

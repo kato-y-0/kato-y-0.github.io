@@ -70,7 +70,7 @@ function boot() {
     office = null;
     $("viewport").dataset.scene = "fallback";
     $("office-unavailable").hidden = false;
-    for (const id of ["office-canvas", "office-light", "office-home", "office-walk", "office-motion", "office-keys", "office-near"]) $(id).hidden = true;
+    for (const id of ["office-canvas", "office-light", "office-sensitivity", "office-home", "office-walk", "office-motion", "office-keys", "office-near"]) $(id).hidden = true;
     for (const element of document.querySelectorAll(".office-dpad,.office-reticle")) element.hidden = true;
   }
 
@@ -258,6 +258,37 @@ function boot() {
     office?.walk();
   });
   $("office-motion").addEventListener("click", () => office?.toggleMotion());
+  const sensitivity = { drag: 1, arrows: 1 };
+  for (const kind of Object.keys(sensitivity)) {
+    const slider = $(kind + "-sensitivity");
+    const output = $(kind + "-percent");
+    const key = "yohaku.viewSensitivity." + kind;
+    try {
+      const stored = Number(localStorage.getItem(key));
+      if (stored >= Number(slider.min) && stored <= Number(slider.max)) slider.value = String(stored);
+    } catch { /* The controls also work for the current visit without storage. */ }
+    function applyValue() {
+      sensitivity[kind] = slider.valueAsNumber / 100;
+      output.value = slider.value + "%";
+      slider.setAttribute("aria-valuetext", output.value);
+    }
+    applyValue();
+    slider.addEventListener("input", () => {
+      applyValue();
+      try { localStorage.setItem(key, slider.value); } catch { /* Keep the session value. */ }
+    });
+  }
+  $("office-sensitivity").addEventListener("click", () => {
+    office?.clear();
+    $("sensitivity-dialog").showModal();
+  });
+  $("reset-sensitivity").addEventListener("click", () => {
+    for (const kind of Object.keys(sensitivity)) {
+      const slider = $(kind + "-sensitivity");
+      slider.value = slider.defaultValue;
+      slider.dispatchEvent(new Event("input"));
+    }
+  });
   $("office-light").addEventListener("click", () => {
     const evening = office?.toggleLight();
     $("office-light").setAttribute("aria-pressed", String(!!evening));
@@ -266,6 +297,7 @@ function boot() {
   try {
     office = globalThis.createWalkOffice?.({
       canvas: $("office-canvas"),
+      sensitivity,
       focusDesk: openOfficeDesk,
       onUnavailable: officeFallback,
       onMovement: () => showWalking(true),

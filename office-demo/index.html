@@ -28,6 +28,7 @@
       <h1 id="office-title">余白スタジオ</h1>
     </div>
     <div class="header-actions">
+      <button id="office-sensitivity" type="button" class="subtle" aria-haspopup="dialog" aria-controls="sensitivity-dialog">視点感度</button>
       <button id="office-light" type="button" class="subtle" aria-pressed="false">夜の照明</button>
       <button id="fullscreen" type="button" class="subtle" aria-pressed="false"><span id="fullscreen-label">全画面</span></button>
       <button id="toggle-log" type="button" class="subtle" aria-controls="log-panel" aria-expanded="false">開発ノート</button>
@@ -109,6 +110,19 @@
     </aside>
   </main>
 
+  <dialog id="sensitivity-dialog" aria-labelledby="sensitivity-title">
+    <form method="dialog">
+      <h2 id="sensitivity-title">視点感度</h2>
+      <label for="drag-sensitivity">ドラッグ <output for="drag-sensitivity" id="drag-percent">100%</output></label>
+      <input type="range" id="drag-sensitivity" min="25" max="300" step="5" value="100">
+      <label for="arrows-sensitivity">矢印キー <output for="arrows-sensitivity" id="arrows-percent">100%</output></label>
+      <input type="range" id="arrows-sensitivity" min="25" max="300" step="5" value="100">
+      <div class="dialog-actions">
+        <button type="button" class="subtle" id="reset-sensitivity">標準に戻す</button>
+        <button type="submit" class="primary">閉じる</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="entry-dialog" aria-labelledby="entry-title">
     <form id="entry-form">
       <h2 id="entry-title">記録を追加</h2>
