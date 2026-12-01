@@ -1,0 +1,717 @@
+:root {
+  --bg: #070d1b;
+  --ink: #eef4ff;
+  --muted: #9db0ce;
+  --neon-cyan: #4de8ff;
+  --neon-pink: #ff4fd8;
+  --neon-lime: #d4fa54;
+  --display: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+  --body: 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--neon-cyan);
+  color: #050a14;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex='-1']:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 4px;
+}
+
+/* 3Dフルスクリーン背景キャンバス */
+.city-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+/* 画面端のシネマティックビネット（中央の開けた空間とUIの視認性を高める） */
+.atmosphere-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(7, 13, 27, 0.08) 0%, rgba(5, 9, 20, 0.56) 100%),
+    linear-gradient(to bottom, rgba(4, 8, 18, 0.55) 0%, transparent 18%, transparent 82%, rgba(4, 8, 18, 0.68) 100%);
+}
+
+/* WebGL非対応時のフォールバック背景 */
+.webgl-fallback-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(77, 232, 255, 0.2), transparent 46%),
+    radial-gradient(circle at 78% 32%, rgba(255, 79, 216, 0.2), transparent 46%),
+    linear-gradient(180deg, #050914 0%, #0d172e 55%, #070c18 100%);
+}
+
+/* トップHUD */
+.hud-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(20px, 4vw, 44px);
+  pointer-events: none;
+}
+
+.hud-brand,
+.hud-controls {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(8, 14, 28, 0.42);
+  border: 1px solid rgba(145, 195, 255, 0.22);
+  backdrop-filter: blur(12px);
+  border-radius: 999px;
+  padding: 7px 16px 7px 12px;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.brand-btn:hover {
+  border-color: rgba(77, 232, 255, 0.65);
+  box-shadow: 0 0 18px rgba(77, 232, 255, 0.25);
+}
+
+.brand-mark {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--neon-lime);
+  text-shadow: 0 0 12px rgba(212, 250, 84, 0.7);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-btn:hover .brand-mark {
+  transform: rotate(135deg);
+}
+
+.brand-text {
+  font: 500 11px/1 var(--display);
+  letter-spacing: 0.14em;
+  color: #cfe0ff;
+}
+
+.motion-btn {
+  background: rgba(8, 14, 28, 0.46);
+  border: 1px solid rgba(145, 195, 255, 0.28);
+  backdrop-filter: blur(12px);
+  color: var(--neon-cyan);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font: 500 11px/1 var(--display);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.motion-btn:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 16px rgba(77, 232, 255, 0.3);
+}
+
+/* 中央の開けた空間：ネオンナビゲーションステージ */
+.neon-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 90px clamp(18px, 5vw, 56px) 72px;
+  perspective: 1100px;
+  pointer-events: none;
+}
+
+.neon-nav {
+  --px: 0;
+  --py: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 34px);
+  max-width: 1020px;
+  transform-style: preserve-3d;
+  transform:
+    rotateY(calc(var(--px) * 6deg))
+    rotateX(calc(var(--py) * -4.5deg))
+    translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0);
+  transition: opacity 0.25s ease;
+  pointer-events: auto;
+}
+
+.neon-nav.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.neon-nav.is-dispersing {
+  pointer-events: none;
+}
+
+/* ネオンカード本体 */
+.neon-card {
+  position: relative;
+  width: clamp(220px, 24vw, 286px);
+  min-height: 154px;
+  padding: 26px 26px 22px;
+  background: rgba(7, 13, 28, 0.26);
+  border: none;
+  backdrop-filter: blur(7px);
+  text-align: left;
+  transform-style: preserve-3d;
+  animation: neon-float 5.6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s;
+}
+
+.neon-card:hover {
+  background: rgba(10, 18, 38, 0.48);
+  transform: translate3d(0, -8px, 28px);
+}
+
+.neon-card:active {
+  transform: translate3d(0, -2px, 14px) scale(0.98);
+}
+
+@keyframes neon-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* 分解可能なネオン囲み（4辺 + 4隅） */
+.neon-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.frame-seg {
+  position: absolute;
+  background: var(--neon);
+  box-shadow:
+    0 0 8px rgba(var(--neon-rgb), 0.9),
+    0 0 22px rgba(var(--neon-rgb), 0.55);
+  will-change: transform, opacity;
+  transition: box-shadow 0.3s, opacity 0.3s;
+}
+
+.neon-card:hover .frame-seg {
+  box-shadow:
+    0 0 12px rgba(var(--neon-rgb), 1),
+    0 0 32px rgba(var(--neon-rgb), 0.85),
+    0 0 54px rgba(var(--neon-rgb), 0.45);
+}
+
+.edge-top {
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  opacity: 0.85;
+}
+
+.edge-bottom {
+  bottom: 0;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  opacity: 0.85;
+}
+
+.edge-left {
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 1.5px;
+  opacity: 0.85;
+}
+
+.edge-right {
+  right: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 1.5px;
+  opacity: 0.85;
+}
+
+.corner-tl,
+.corner-tr,
+.corner-bl,
+.corner-br {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.corner-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2.5px solid var(--neon);
+  border-left: 2.5px solid var(--neon);
+  filter: drop-shadow(0 0 8px var(--neon));
+}
+
+.corner-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 2.5px solid var(--neon);
+  border-right: 2.5px solid var(--neon);
+  filter: drop-shadow(0 0 8px var(--neon));
+}
+
+.corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2.5px solid var(--neon);
+  border-left: 2.5px solid var(--neon);
+  filter: drop-shadow(0 0 8px var(--neon));
+}
+
+.corner-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2.5px solid var(--neon);
+  border-right: 2.5px solid var(--neon);
+  filter: drop-shadow(0 0 8px var(--neon));
+}
+
+/* ネオンカード内テキスト（1文字パーツ） */
+.neon-card-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform-style: preserve-3d;
+}
+
+.char-part {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.neon-meta {
+  font: 500 11px/1.2 var(--display);
+  letter-spacing: 0.14em;
+  color: var(--neon);
+  text-shadow: 0 0 12px rgba(var(--neon-rgb), 0.75);
+}
+
+.neon-title {
+  font: 600 clamp(24px, 2.3vw, 31px)/1.25 var(--display);
+  letter-spacing: -0.02em;
+  color: #f4f9ff;
+  text-shadow:
+    0 0 12px rgba(var(--neon-rgb), 0.55),
+    0 0 28px rgba(var(--neon-rgb), 0.32);
+}
+
+.neon-enter {
+  margin-top: 10px;
+  font: 500 10px/1 var(--display);
+  letter-spacing: 0.16em;
+  color: rgba(235, 244, 255, 0.72);
+  transition: transform 0.25s, color 0.25s;
+}
+
+.neon-card:hover .neon-enter {
+  color: var(--neon);
+  transform: translateX(6px);
+}
+
+/* フッターヒント */
+.hud-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(20px, 4vw, 44px);
+  font: 400 11px/1.4 var(--display);
+  letter-spacing: 0.08em;
+  color: rgba(200, 218, 245, 0.66);
+  pointer-events: none;
+}
+
+/* ガラス調／ネオン枠の紹介パネル（最初の街のガラスパネルと同じ体裁・背景ぼかしなし） */
+.glass-overlay[hidden] {
+  display: none;
+}
+
+.glass-overlay {
+  --neon: var(--neon-cyan);
+  --neon-rgb: 77, 232, 255;
+  --px: 0;
+  --py: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 4.5vw, 48px);
+  perspective: 1100px;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.glass-overlay.is-open {
+  opacity: 1;
+}
+
+/* 紹介に移った時の背景ぼかしなし（雨の街をクリアに見せる） */
+.glass-backdrop {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+.glass-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+  max-height: min(78vh, 680px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(7, 13, 28, 0.36);
+  backdrop-filter: blur(8px);
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  transform-style: preserve-3d;
+  transform:
+    rotateY(calc(var(--px) * 4.5deg))
+    rotateX(calc(var(--py) * -3.5deg))
+    translate3d(calc(var(--px) * -10px), calc(var(--py) * -8px), 24px)
+    scale(0.95);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-overlay.is-open .glass-dialog {
+  transform:
+    rotateY(calc(var(--px) * 4.5deg))
+    rotateX(calc(var(--py) * -3.5deg))
+    translate3d(calc(var(--px) * -10px), calc(var(--py) * -8px), 34px)
+    scale(1.02);
+}
+
+.glass-dialog-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px clamp(20px, 3vw, 34px);
+  border-bottom: 1px solid rgba(var(--neon-rgb), 0.2);
+}
+
+.panel-tabs {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.panel-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: rgba(205, 222, 248, 0.62);
+  transition: color 0.25s, text-shadow 0.25s;
+}
+
+.panel-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: var(--tab-neon);
+  box-shadow: 0 0 10px var(--tab-neon);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel-tab:hover {
+  color: #ffffff;
+}
+
+.panel-tab.is-active {
+  color: #ffffff;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--tab-neon) 65%, transparent);
+}
+
+.panel-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.tab-idx {
+  font: 600 10px/1 var(--display);
+  color: var(--tab-neon);
+}
+
+.panel-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  color: rgba(226, 238, 255, 0.78);
+  font-size: 12px;
+  white-space: nowrap;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.panel-close:hover {
+  color: var(--neon);
+  text-shadow: 0 0 12px rgba(var(--neon-rgb), 0.7);
+}
+
+.panel-close kbd {
+  font: 600 10px/1 var(--display);
+  padding: 3px 6px;
+  border: 1px solid rgba(var(--neon-rgb), 0.45);
+  background: rgba(7, 13, 28, 0.45);
+  color: var(--neon);
+}
+
+.glass-dialog-body {
+  position: relative;
+  z-index: 1;
+  padding: clamp(24px, 3.6vw, 40px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--neon-rgb), 0.45) transparent;
+}
+
+.panel-head {
+  margin-bottom: 26px;
+}
+
+.panel-kicker {
+  font: 600 11px/1.2 var(--display);
+  letter-spacing: 0.16em;
+  color: var(--neon);
+  text-shadow: 0 0 12px rgba(var(--neon-rgb), 0.75);
+  margin-bottom: 10px;
+}
+
+.panel-heading {
+  margin: 0 0 10px;
+  font: 600 clamp(28px, 3.8vw, 42px)/1.18 var(--display);
+  letter-spacing: -0.025em;
+  color: #f6faff;
+  text-shadow:
+    0 0 14px rgba(var(--neon-rgb), 0.5),
+    0 0 30px rgba(var(--neon-rgb), 0.28);
+}
+
+.panel-lead {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(210, 226, 248, 0.78);
+}
+
+/* About me（囲み・図形なしのシンプルなテキスト構成） */
+.panel-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel-line {
+  margin: 0;
+  font-size: 15px;
+  line-height: 2;
+  color: #eef5ff;
+}
+
+.panel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.panel-tag {
+  font: 500 12px/1.4 var(--display);
+  letter-spacing: 0.06em;
+  color: var(--neon);
+  text-shadow: 0 0 10px rgba(var(--neon-rgb), 0.5);
+}
+
+/* リスト表示（囲みなし・余白と細いラインのみ） */
+.panel-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-entry {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: baseline;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(var(--neon-rgb), 0.18);
+}
+
+.panel-entry:last-child {
+  border-bottom: 1px solid rgba(var(--neon-rgb), 0.18);
+}
+
+.entry-num {
+  font: 600 11px/1 var(--display);
+  letter-spacing: 0.12em;
+  color: var(--neon);
+  text-shadow: 0 0 10px rgba(var(--neon-rgb), 0.55);
+}
+
+.entry-title {
+  margin: 0;
+  font: 600 20px/1.3 var(--display);
+  color: #f4f9ff;
+}
+
+.entry-ruby {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(196, 214, 242, 0.68);
+}
+
+.entry-sub {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: rgba(206, 222, 246, 0.78);
+}
+
+.panel-note {
+  margin: 20px 0 0;
+  font-size: 12px;
+  color: rgba(196, 214, 242, 0.72);
+}
+
+/* 動きOFF・prefers-reduced-motion対応 */
+html[data-motion='off'] .neon-card {
+  animation: none !important;
+}
+
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  transition-duration: 0.01ms !important;
+}
+
+/* レスポンシブ */
+@media (max-width: 760px) {
+  .brand-text {
+    display: none;
+  }
+
+  .neon-stage {
+    padding: 78px 18px 54px;
+    overflow-y: auto;
+  }
+
+  .neon-nav {
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    transform: none;
+  }
+
+  .neon-card {
+    width: min(330px, 100%);
+    min-height: 112px;
+    padding: 18px 20px;
+  }
+
+  .glass-dialog {
+    max-height: 84vh;
+    transform: none !important;
+  }
+
+  .glass-dialog-top {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .panel-close kbd {
+    display: none;
+  }
+
+  .panel-entry {
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    padding: 13px 0;
+  }
+
+  .hud-footer {
+    font-size: 10px;
+  }
+}

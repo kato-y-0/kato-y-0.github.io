@@ -1,140 +1,70 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171a16">
-<meta name="description" content="ゲームと、まだ見ぬテクノロジー。好きなものと気になるものを集めた、小さなパーソナルサイト。">
-<title>About me</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
-:root{--ink:#171a16;--paper:#f0f0e8;--lime:#d4fa54;--display:'Space Grotesk',sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--ink);color:var(--paper);font-family:'Noto Sans JP',sans-serif;line-height:1.8}::selection{background:var(--lime);color:var(--ink)}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #9b77df;outline-offset:6px}.wrap{max-width:1240px;margin:auto;padding-inline:6%}.skip{position:fixed;top:-80px;left:15px;z-index:20;padding:10px;background:var(--lime);color:var(--ink)}.skip:focus{top:10px}.scroll-progress{position:fixed;z-index:15;top:0;left:0;width:100%;height:3px;background:var(--lime);transform:scaleX(var(--progress,0));transform-origin:left;pointer-events:none}
-header{position:sticky;top:0;z-index:10;background:#171a16ec;backdrop-filter:blur(16px);border-bottom:1px solid #3d4634}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{font-size:35px;line-height:1;color:var(--lime);transition:transform .5s}.brand:hover{transform:rotate(135deg)}nav{display:flex;gap:34px;font-size:12px}nav a{position:relative;padding-block:10px}nav a:after{content:'';position:absolute;bottom:3px;left:0;width:100%;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .3s}nav a:hover:after,nav a.active:after{transform:scaleX(1)}.motion-btn{background:none;border:1px solid #63714f;color:#d4fa54;border-radius:30px;padding:8px 13px;font-size:10px;white-space:nowrap}
-.light{background:var(--paper);color:var(--ink)}.section{padding-block:90px}.section h1,.section h2{font:500 clamp(35px,4.8vw,58px)/1.15 var(--display);letter-spacing:-.055em;margin:0}.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:center;min-height:270px}.about-heading{display:flex;flex-direction:column;gap:30px;align-items:flex-start}.about-symbol{display:inline-block;color:#8ca33c;font-size:95px;line-height:1;transform:rotate(var(--scroll-turn,0deg));transform-origin:center}.about-copy p{font-size:14px;line-height:2.3;color:#5b674f;margin:0}.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.tag{border:1px solid #c4ceba;padding:6px 15px;border-radius:25px;font-size:11px;transition:transform .3s,background .3s}.tag:hover{transform:translateY(-8px) rotate(-5deg);background:var(--lime)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:45px}.section-head p{font-size:12px;line-height:2;color:#a7b798;margin:0;max-width:320px}
-.game-list{border-top:1px solid #505c42}.game-row{position:relative;isolation:isolate;display:grid;grid-template-columns:35px 75px 1fr 30px;align-items:center;gap:24px;padding:28px 15px;border-bottom:1px solid #3c4930;overflow:hidden}.game-row:before{content:'';position:absolute;inset:0;background:var(--row-color,#d4fa54);z-index:-1;transform:translateY(102%);transition:transform .45s cubic-bezier(.16,1,.3,1)}.game-row:nth-child(1){--row-color:#bfa5f5}.game-row:nth-child(2){--row-color:#ff8066}.game-row:nth-child(4){--row-color:#d1dfc9}.game-num{font:11px var(--display);color:#91a47d;transition:color .3s}.game-icon{width:65px;height:65px;display:grid;place-items:center;border-radius:14px;color:#242c1d;transform:rotate(var(--icon-turn,0deg));transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .3s}.game-icon svg{width:40px;height:40px}.ink{background:#bfa5f5}.battle{background:#ff8066}.poke{background:var(--lime)}.tile{background:#d1dfc9;font:bold 36px serif;color:#31503b}.game-title{font:500 clamp(26px,3vw,39px) var(--display);letter-spacing:-.04em;margin:0;transition:transform .45s cubic-bezier(.16,1,.3,1),color .3s}.game-sub{font-size:10px;color:#a9ba99;margin-top:6px;transition:transform .45s,color .3s}.game-arrow{font-size:25px;opacity:0;transform:translate(-15px,15px);transition:transform .4s,opacity .4s}.game-row.reveal{transition-delay:var(--delay,0ms)}
-@media(hover:hover) and (pointer:fine){html[data-motion='on'] .game-row:hover:before{transform:translateY(0)}html[data-motion='on'] .game-row:hover{color:#20281b}html[data-motion='on'] .game-row:hover .game-title{transform:translateX(calc(16px + var(--text-x,0px)))}html[data-motion='on'] .game-row:hover .game-sub{transform:translateX(16px);color:#34452b}html[data-motion='on'] .game-row:hover .game-num{color:#34452b}html[data-motion='on'] .game-row:hover .game-icon{transform:rotate(calc(-14deg + var(--hover-turn,0deg))) scale(1.15);box-shadow:0 10px 18px #0002}html[data-motion='on'] .game-row:hover .game-arrow{opacity:1;transform:translate(0,0)}}
-.wishlist .section-head p{color:#627253}.wish-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;perspective:1200px}.wish-card{position:relative;border:1px solid #c5d0b9;border-radius:20px;overflow:hidden;background:var(--paper);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}.wish-card.tracking{transition:transform .12s linear,box-shadow .3s;box-shadow:0 28px 45px #26341425}.wish-card:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--px,50%) var(--py,50%),#ffffff80,transparent 50%);opacity:0;transition:opacity .3s}.wish-card.tracking:after{opacity:.65}.wish-art{height:300px;position:relative;display:grid;place-items:center;overflow:hidden}.glasses{background:#e1e6d7}.glasses:before,.glasses:after{content:'';position:absolute;width:220px;height:220px;border:1px solid #bac8a7;border-radius:50%;transform:scale(var(--ring-scale,1))}.glasses:after{width:280px;height:280px;border-style:dashed}.glasses svg{position:relative;z-index:1;width:78%;max-width:360px;transform:translate3d(0,var(--parallax,0px),0) rotate(calc(-12deg + var(--art-turn,0deg)));transition:transform .15s ease-out}.astra{background:#c4adf6}.orb{width:160px;height:160px;position:relative;border-radius:50%;background:radial-gradient(circle at 31% 25%,#f3ecff 0%,#c3a1ff 23%,#8864cd 46%,#3d216c 75%,#29134a 100%);box-shadow:12px 22px 35px #6f46a844,inset -8px -10px 25px #17082d66;transform:translate3d(0,var(--parallax,0px),0) rotate(var(--art-turn,0deg));transition:transform .15s ease-out}.orb:before{content:'';position:absolute;inset:-27px;border:1px solid #f5eaff;border-radius:50%;transform:rotate(calc(-30deg + var(--art-turn,0deg))) scaleY(.35)}.orb:after{content:'✦';position:absolute;right:-32px;top:-23px;font-size:50px;line-height:1;color:#f8f2ff}.wish-copy{padding:24px 28px 30px}.wish-heading{display:flex;justify-content:space-between;align-items:center}.wish-heading h3{font:500 34px var(--display);letter-spacing:-1.5px;margin:0 0 12px}.wish-heading span{font-size:26px;transition:transform .5s}.wish-card.tracking .wish-heading span{transform:rotate(90deg)}.wish-copy p{font-size:12px;line-height:2;color:#5e704d;margin:0}.note{font-size:10px;color:#667b51;margin:30px 0 0}footer{padding-block:35px!important;display:flex;align-items:center;justify-content:space-between;gap:20px}footer span{font-size:11px;color:#a2b38e}.back{width:48px;height:48px;border:1px solid #61764b;border-radius:50%;display:grid;place-items:center;font-size:24px;transition:transform .3s,background .3s,color .3s}.back:hover{transform:translateY(-6px);background:var(--lime);color:var(--ink)}
-.reveal{opacity:1;translate:0 0;transition:opacity .8s,translate .9s cubic-bezier(.16,1,.3,1)}.js-motion[data-motion='on'] .reveal:not(.visible){opacity:0;translate:0 55px}.game-row.reveal{translate:0 0}.js-motion[data-motion='on'] .game-row.reveal:not(.visible){translate:-65px 0}.wish-card.reveal{transition:opacity .8s,translate 1s cubic-bezier(.16,1,.3,1),transform .35s,box-shadow .35s}.wish-card:nth-child(2).reveal{transition-delay:.12s, .12s, 0s, 0s}
-html[data-motion='off']{scroll-behavior:auto}html[data-motion='off'] .reveal{opacity:1!important;translate:0 0!important}html[data-motion='off'] *,html[data-motion='off'] *:before,html[data-motion='off'] *:after{transition:none!important;animation:none!important}html[data-motion='off'] .about-symbol,html[data-motion='off'] .game-icon,html[data-motion='off'] .wish-card,html[data-motion='off'] .glasses svg,html[data-motion='off'] .orb{transform:none!important}
-@media(max-width:760px){.nav{height:66px;gap:13px}.brand{font-size:28px}nav{gap:17px;font-size:11px}.motion-btn{font-size:9px;padding:6px 9px}.section{padding-block:60px}.about-grid{grid-template-columns:1fr;gap:28px;min-height:0}.about-heading{flex-direction:row;align-items:center;justify-content:space-between;gap:20px}.about-symbol{font-size:65px}.about-copy p{font-size:12px}.section-head{display:block;margin-bottom:30px}.section-head p{margin-top:20px;font-size:11px}.game-row{grid-template-columns:20px 50px 1fr;gap:12px;padding:25px 0}.game-icon{width:48px;height:48px;border-radius:10px}.game-icon svg{width:30px;height:30px}.tile{font-size:29px}.game-title{font-size:27px}.game-sub{font-size:9px}.game-arrow{display:none}.wish-grid{grid-template-columns:1fr;gap:26px}.wish-art{height:270px}.wish-copy{padding:23px}.wish-heading h3{font-size:31px}.wish-card:nth-child(2).reveal{transition-delay:0s}}
-@media(prefers-reduced-motion:reduce){html:not([data-motion='on']){scroll-behavior:auto}html:not([data-motion='on']) *,html:not([data-motion='on']) *:before,html:not([data-motion='on']) *:after{animation:none!important;transition:none!important}}
-
-/* Illustration: いらすとや / https://www.irasutoya.com/2016/03/blog-post_69.html */
-#about{position:relative;overflow:hidden;isolation:isolate}
-#about .wrap{position:relative;z-index:1}
-.about-bg{position:absolute;z-index:0;right:2%;bottom:-26px;width:min(47vw,480px);height:auto;opacity:.16;mix-blend-mode:multiply;pointer-events:none;user-select:none;transform:rotate(-7deg);object-fit:contain}
-.about-copy{position:relative}
-@media(max-width:760px){.about-bg{width:330px;max-width:85%;right:-38px;bottom:-25px;opacity:.13}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d1b">
+  <meta name="description" content="ゲームと、まだ見ぬテクノロジー。好きなものと気になるものを集めた、小さなパーソナルサイト。">
+  <title>About me — kato-y-0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/"
+    }
+  }
+  </script>
 </head>
-<body id="top">
-<a class="skip" href="#main">本文へスキップ</a>
-<div class="scroll-progress" aria-hidden="true"></div><header><div class="wrap nav"><a class="brand" href="#top" aria-label="ページの先頭へ">✳</a><nav aria-label="メインナビゲーション"><a href="#about">About me</a><a href="#games">ゲーム</a><a href="#wishlist">欲しいもの</a></nav><button class="motion-btn" id="motion-toggle" type="button" aria-pressed="false">動き ON</button></div></header>
-<main id="main">
-<section class="light" id="about" aria-labelledby="about-title"><img class="about-bg" src="assets/straight-neck.jpg" alt="" width="400" height="400" aria-hidden="true"><div class="wrap section"><div class="about-grid reveal"><div class="about-heading"><h1 id="about-title">About me</h1><span class="about-symbol" aria-hidden="true">✳</span></div><div class="about-copy"><p>1998年生まれ、埼玉県出身。<br>ゲームと、新しいテクノロジーが好き。<br>気づけば、無限YouTube Shorts。<br>ここには、好きなゲームや、これから試してみたいものを集めています。</p><div class="tags"><span class="tag"># ゲーム</span><span class="tag"># AI</span><span class="tag"># 新しいもの</span></div></div></div></div></section>
-<section class="wrap section" id="games" aria-labelledby="games-title"><div class="section-head reveal"><h2 id="games-title">ゲーム</h2><p>インクを塗ったり、冒険したり、牌を並べたり。<br>好きなゲーム、4つ。</p></div><div class="game-list">
-<article class="game-row reveal"><span class="game-num">01</span><div class="game-icon ink" aria-hidden="true"><svg viewBox="0 0 50 50"><path fill="currentColor" d="m25 2 7 13 15 1-9 12 4 16-17-6-15 8 2-17L1 18l16-4Z"/><circle cx="22" cy="23" r="4" fill="#bfa5f5"/><circle cx="32" cy="23" r="4" fill="#bfa5f5"/></svg></div><div><h3 class="game-title">Splatoon</h3><div class="game-sub">色で陣地を広げる、あの世界。</div></div><span class="game-arrow" aria-hidden="true">↗</span></article>
-<article class="game-row reveal"><span class="game-num">02</span><div class="game-icon battle" aria-hidden="true"><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="3"><circle cx="25" cy="25" r="15"/><path d="M25 1v14m0 20v14M1 25h14m20 0h14"/><circle cx="25" cy="25" r="3" fill="currentColor"/></svg></div><div><h3 class="game-title">Apex Legends</h3><div class="game-sub">チームで挑む、バトルロイヤル。</div></div><span class="game-arrow" aria-hidden="true">↗</span></article>
-<article class="game-row reveal"><span class="game-num">03</span><div class="game-icon poke" aria-hidden="true"><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="3"><circle cx="25" cy="25" r="19"/><path d="M7 25h12m12 0h12"/><circle cx="25" cy="25" r="6"/></svg></div><div><h3 class="game-title">ポケモン</h3><div class="game-sub">出会って、育てて、一緒に冒険。</div></div><span class="game-arrow" aria-hidden="true">↗</span></article>
-<article class="game-row reveal"><span class="game-num">04</span><div class="game-icon tile" aria-hidden="true">中</div><div><h3 class="game-title">雀魂 <span style="font-size:.5em;letter-spacing:0;color:#adbc9c">じゃんたま</span></h3><div class="game-sub">テンパイ即リー。迷ったら、前へ。</div></div><span class="game-arrow" aria-hidden="true">↗</span></article>
-</div></section>
-<section class="light wishlist" id="wishlist" aria-labelledby="wish-title"><div class="wrap section"><div class="section-head reveal"><h2 id="wish-title">欲しいもの</h2><p>持っているものより、これから出会うもの。<br>今、気になっている2つ。</p></div><div class="wish-grid">
-<article class="wish-card reveal"><div class="wish-art glasses" aria-hidden="true"><svg viewBox="0 0 400 200"><defs><linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a1bd5c"/><stop offset=".5" stop-color="#3a4930"/><stop offset="1" stop-color="#17251d"/></linearGradient></defs><path d="m44 82 37-53 81-5m191 58-25-60-76-7" fill="none" stroke="#242b21" stroke-width="11" stroke-linecap="round"/><path d="M30 80q67-22 137 0l-9 62q-61 26-112-3Zm203 0q67-22 137 0l-16 59q-51 29-112 3Z" fill="url(#lens)" stroke="#242b21" stroke-width="12" stroke-linejoin="round"/><path d="M167 85q33-22 66 0" fill="none" stroke="#242b21" stroke-width="12"/><path d="m60 84 49 53m151-56 44 54" stroke="#c8e598" stroke-width="14" opacity=".2"/><circle cx="354" cy="80" r="5" fill="#d4fa54"/></svg></div><div class="wish-copy"><div class="wish-heading"><h3>AIグラス</h3><span aria-hidden="true">↗</span></div><p>いつもの景色に、新しい視点を。<br>日常の中で、どんな体験ができるのか気になる。</p></div></article>
-<article class="wish-card reveal"><div class="wish-art astra" aria-hidden="true"><div class="orb"></div></div><div class="wish-copy"><div class="wish-heading"><h3>GPT-6.1 Astra</h3><span aria-hidden="true">✳</span></div><p>次に触れてみたい、AIの可能性。<br>気になるものリストに、ひとまず追加。</p></div></article>
-</div><p class="note reveal">欲しいものリストも、好奇心と一緒に更新していく。</p></div></section>
-</main>
-<footer class="wrap"><span>好きなものは、更新中。</span><a class="back" href="#top" aria-label="ページの先頭へ">↑</a></footer>
-<script>
-(() => {
-  const root = document.documentElement;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const toggle = document.getElementById('motion-toggle');
-  let motionOff = reduced.matches, pending = false;
-  try { const saved = localStorage.getItem('page-motion'); if (saved === 'on' || saved === 'off') motionOff = saved === 'off'; } catch {}
-  const sections = [...document.querySelectorAll('main > section')];
-  const cards = [...document.querySelectorAll('.wish-card')];
-  const rows = [...document.querySelectorAll('.game-row')];
-  const symbol = document.querySelector('.about-symbol');
-  const links = [...document.querySelectorAll('nav a')];
-  function applyMotion() {
-    root.dataset.motion = motionOff ? 'off' : 'on';
-    toggle.textContent = motionOff ? '動き OFF' : '動き ON';
-    toggle.setAttribute('aria-pressed', String(!motionOff));
-    toggle.setAttribute('aria-label', motionOff ? 'アニメーションを有効にする' : 'アニメーションを停止する');
-    if (motionOff) cards.forEach(card => card.classList.remove('tracking'));
-    schedule();
-  }
-  toggle.addEventListener('click', () => { motionOff = !motionOff; try { localStorage.setItem('page-motion', motionOff ? 'off' : 'on'); } catch {} applyMotion(); });
-  reduced.addEventListener('change', () => { motionOff = reduced.matches; applyMotion(); });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      entry.target.classList.toggle('visible', entry.isIntersecting);
-    }), { threshold: 0.07, rootMargin: '0px 0px -25px 0px' });
-    root.classList.add('js-motion');
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  }
-  rows.forEach((row, index) => {
-    row.style.setProperty('--delay', (index * 65) + 'ms');
-    row.addEventListener('pointermove', event => {
-      if (motionOff || !finePointer.matches) return;
-      const rect = row.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      row.style.setProperty('--text-x', (x * 26) + 'px');
-      row.style.setProperty('--hover-turn', (x * 16) + 'deg');
-    });
-    row.addEventListener('pointerleave', () => {
-      row.style.setProperty('--text-x','0px'); row.style.setProperty('--hover-turn','0deg');
-    });
-  });
-  cards.forEach(card => {
-    card.addEventListener('pointermove', event => {
-      if (motionOff || !finePointer.matches) return;
-      const rect = card.getBoundingClientRect();
-      const x = Math.max(0,Math.min(1,(event.clientX - rect.left) / rect.width));
-      const y = Math.max(0,Math.min(1,(event.clientY - rect.top) / rect.height));
-      card.classList.add('tracking');
-      card.style.setProperty('--rx', ((.5-y)*14) + 'deg');
-      card.style.setProperty('--ry', ((x-.5)*18) + 'deg');
-      card.style.setProperty('--px',(x*100)+'%'); card.style.setProperty('--py',(y*100)+'%');
-    });
-    card.addEventListener('pointerleave', () => {
-      card.classList.remove('tracking'); card.style.setProperty('--rx','0deg'); card.style.setProperty('--ry','0deg');
-    });
-  });
-  function update() {
-    pending = false;
-    const height = innerHeight;
-    const maxScroll = document.documentElement.scrollHeight-height;
-    root.style.setProperty('--progress', maxScroll > 0 ? Math.max(0,Math.min(1,scrollY/maxScroll)) : 0);
-    let active = sections[0]?.id;
-    sections.forEach(section => { if (section.getBoundingClientRect().top < height*.45) active = section.id; });
-    links.forEach(link => {
-      const current = link.hash === '#'+active;
-      link.classList.toggle('active',current);
-      if(current) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
-    });
-    if (motionOff) return;
-    symbol.style.setProperty('--scroll-turn',(scrollY*.22)+'deg');
-    rows.forEach(row => {
-      const rect = row.getBoundingClientRect();
-      if (rect.bottom > 0 && rect.top < height) row.style.setProperty('--icon-turn',((rect.top/height-.5)*22)+'deg');
-    });
-    cards.forEach((card,index) => {
-      const rect = card.getBoundingClientRect();
-      if(rect.bottom < 0 || rect.top > height) return;
-      const progress = Math.max(-1,Math.min(1,(rect.top+rect.height/2-height/2)/height));
-      card.style.setProperty('--parallax',(progress * (index ? -75 : 75))+'px');
-      card.style.setProperty('--art-turn',(progress*24)+'deg');
-      card.style.setProperty('--ring-scale',String(1+Math.abs(progress)*.15));
-    });
-  }
-  function schedule() { if(!pending) { pending = true; requestAnimationFrame(update); } }
-  addEventListener('scroll',schedule,{passive:true});
-  addEventListener('resize',schedule,{passive:true});
-  applyMotion();
-})();
-</script>
+<body>
+  <canvas class="city-canvas" id="city-canvas" aria-hidden="true"></canvas>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+
+  <header class="hud-header">
+    <div class="hud-brand">
+      <button type="button" class="brand-btn" id="home-btn" aria-label="トップの街へ戻る">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-text" id="location-tag">TOKYO // RAINY CROSSING</span>
+      </button>
+    </div>
+    <div class="hud-controls">
+      <button class="motion-btn" id="motion-toggle" type="button" aria-pressed="true">動き ON</button>
+    </div>
+  </header>
+
+  <main class="neon-stage" id="main">
+    <nav class="neon-nav" id="neon-nav" aria-label="自己紹介セクション"></nav>
+  </main>
+
+  <div class="glass-overlay" id="glass-overlay" hidden></div>
+
+  <footer class="hud-footer">
+    <span id="footer-note">好きなものは、更新中。</span>
+    <span>CLICK A NEON FRAME TO ENTER</span>
+  </footer>
+
+  <noscript>
+    <div style="position:relative;z-index:30;max-width:720px;margin:80px auto;padding:24px;background:#0d1424;color:#eef4ff;border-radius:12px;">
+      <h1>About me</h1>
+      <p>1998年生まれ、埼玉県出身。ゲームと、新しいテクノロジーが好き。気づけば、無限YouTube Shorts。</p>
+      <h2>ゲーム</h2>
+      <ul>
+        <li>Splatoon — 色で陣地を広げる、あの世界。</li>
+        <li>Apex Legends — チームで挑む、バトルロイヤル。</li>
+        <li>ポケモン — 出会って、育てて、一緒に冒険。</li>
+        <li>雀魂（じゃんたま） — テンパイ即リー。迷ったら、前へ。</li>
+      </ul>
+      <h2>欲しいもの</h2>
+      <ul>
+        <li>AIグラス — いつもの景色に、新しい視点を。</li>
+        <li>GPT-6.1 Astra — 次に触れてみたい、AIの可能性。</li>
+      </ul>
+    </div>
+  </noscript>
+
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>
