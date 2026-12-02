@@ -8,13 +8,10 @@ const canvas = document.getElementById('city-canvas');
 const navEl = document.getElementById('neon-nav');
 const panelEl = document.getElementById('glass-overlay');
 const motionBtn = document.getElementById('motion-toggle');
-const homeBtn = document.getElementById('home-btn');
 const footerNote = document.getElementById('footer-note');
-const locationTag = document.getElementById('location-tag');
 
 document.title = SITE_META.title;
 if (footerNote) footerNote.textContent = SITE_META.footerNote;
-if (locationTag) locationTag.textContent = SITE_META.locationTag;
 
 const sectionIds = new Set(SECTIONS.map((s) => s.id));
 let lastOpenedId = null;
@@ -114,10 +111,6 @@ motionBtn.addEventListener('click', () => {
 reducedMotion.addEventListener('change', (e) => {
   motionEnabled = !e.matches;
   applyMotionState();
-});
-
-homeBtn.addEventListener('click', () => {
-  closeSection({ updateHash: true });
 });
 
 window.addEventListener('hashchange', () => {

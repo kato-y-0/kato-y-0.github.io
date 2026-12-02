@@ -90,53 +90,17 @@ a:focus-visible,
   z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   padding: 20px clamp(20px, 4vw, 44px);
   pointer-events: none;
 }
 
-.hud-brand,
 .hud-controls {
   pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 14px;
-}
-
-.brand-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(8, 14, 28, 0.42);
-  border: 1px solid rgba(145, 195, 255, 0.22);
-  backdrop-filter: blur(12px);
-  border-radius: 999px;
-  padding: 7px 16px 7px 12px;
-  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
-}
-
-.brand-btn:hover {
-  border-color: rgba(77, 232, 255, 0.65);
-  box-shadow: 0 0 18px rgba(77, 232, 255, 0.25);
-}
-
-.brand-mark {
-  font-size: 22px;
-  line-height: 1;
-  color: var(--neon-lime);
-  text-shadow: 0 0 12px rgba(212, 250, 84, 0.7);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.brand-btn:hover .brand-mark {
-  transform: rotate(135deg);
-}
-
-.brand-text {
-  font: 500 11px/1 var(--display);
-  letter-spacing: 0.14em;
-  color: #cfe0ff;
 }
 
 .motion-btn {
@@ -669,10 +633,6 @@ html[data-motion='off'] *::after {
 
 /* レスポンシブ */
 @media (max-width: 760px) {
-  .brand-text {
-    display: none;
-  }
-
   .neon-stage {
     padding: 78px 18px 54px;
     overflow-y: auto;

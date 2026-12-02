@@ -78,7 +78,7 @@ export const SECTIONS = [
       },
       {
         num: '02',
-        title: 'GPT-6.1 Astra',
+        title: 'GPT-6.2 Astra',
         sub: '次に触れてみたい、AIの可能性。気になるものリストに、ひとまず追加。',
       },
     ],
