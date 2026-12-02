@@ -37,8 +37,8 @@ export function createCityScene(canvas, { onParallax } = {}) {
     0.2,
     280
   );
-  const baseCamPos = new THREE.Vector3(0, 2.75, 14.5);
-  const baseLookAt = new THREE.Vector3(0, 5.4, -36);
+  const baseCamPos = new THREE.Vector3(0, 0.88, 13.8);
+  const baseLookAt = new THREE.Vector3(0, 8.6, -36);
   camera.position.copy(baseCamPos);
   camera.lookAt(baseLookAt);
 
@@ -149,13 +149,13 @@ export function createCityScene(canvas, { onParallax } = {}) {
     const swayY = Math.cos(elapsed * 0.58) * 0.09;
 
     camera.position.set(
-      baseCamPos.x + pointerSmooth.x * 1.15 + swayX + focusOffset.x,
-      baseCamPos.y - pointerSmooth.y * 0.45 + swayY + focusOffset.y,
+      baseCamPos.x + pointerSmooth.x * 1.1 + swayX + focusOffset.x,
+      Math.max(0.45, baseCamPos.y - pointerSmooth.y * 0.22 + swayY * 0.7 + focusOffset.y),
       baseCamPos.z + focusOffset.z
     );
     camera.lookAt(
       baseLookAt.x + pointerSmooth.x * 2.1 + focusOffset.x * 0.6,
-      baseLookAt.y - pointerSmooth.y * 1.1 + focusOffset.y * 0.4,
+      baseLookAt.y - pointerSmooth.y * 1.2 + focusOffset.y * 0.5,
       baseLookAt.z
     );
 

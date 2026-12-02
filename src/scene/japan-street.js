@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import {
   createBuildingFacadeTextures,
   createJapaneseSignTexture,
-  createBillboardTexture,
   createGlowSpriteTexture,
 } from './textures.js';
 
@@ -265,29 +264,7 @@ export function createJapanStreet() {
     animatedSigns.push({ mat: signMat, phase: Math.random() * 10 });
   }
 
-  // 4. 渋谷交差点風の大型角LEDビジョン（左右奥のコーナービル壁面）
-  const billboards = [
-    {
-      x: -16.6, y: 17.8, z: -18.2, w: 8.6, h: 5.2, rotY: 0.28,
-      title: 'SHIBUYA NIGHT', subtitle: 'RAINY INTERSECTION // LIVE',
-      accentA: '#123e68', accentB: '#4de8ff',
-    },
-    {
-      x: 16.6, y: 17.2, z: -18.2, w: 8.4, h: 5.0, rotY: -0.28,
-      title: 'TOKYO 2026', subtitle: 'GAMES · AI · NEW TECH',
-      accentA: '#4d1444', accentB: '#ff66d4',
-    },
-  ];
-  for (const b of billboards) {
-    const tex = createBillboardTexture(b);
-    const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(b.w, b.h), mat);
-    screen.position.set(b.x, b.y, b.z);
-    screen.rotation.y = b.rotY;
-    group.add(screen);
-  }
-
-  // 5. 街灯（日本の曲線アーム街灯 + 光暈スプライト）
+  // 4. 街灯（日本の曲線アーム街灯 + 光暈スプライト）
   const poleMat = new THREE.MeshStandardMaterial({
     color: 0x262e3d,
     roughness: 0.35,
